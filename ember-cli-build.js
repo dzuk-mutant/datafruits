@@ -10,8 +10,7 @@ const purgeCSS = {
     content: [
       // add extra paths here for components/controllers which include tailwind classes
       './app/index.html',
-      './app/templates/**/*.hbs',
-      './app/components/**/*.hbs',
+      '../app/**/*.{js,ts,hbs}',
     ],
     defaultExtractor: (content) => content.match(/[A-Za-z0-9-_:/.]+/g) || [],
   },
@@ -65,12 +64,17 @@ module.exports = function (defaults) {
         parser: require('postcss-scss'),
         plugins: [
           {
+          module: require('@tailwindcss/postcss'),
+            options: {   
+              config: 'tailwind.config.js',
+            },
+          },
+          {
             module: require('@csstools/postcss-sass'),
             options: {
               includePaths: ['node_modules/ember-power-select'],
             },
           },
-          require('tailwindcss')('./app/tailwind/config.js'),
           ...(isProduction ? [purgeCSS] : []),
         ],
       },

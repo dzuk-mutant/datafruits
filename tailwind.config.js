@@ -2,6 +2,11 @@
 /* global require, module */
 const { colors } = require('tailwindcss/defaultTheme');
 module.exports = {
+  content: [
+    './app/**/*.hbs',
+    './app/**/*.js',
+    './app/**/*.ts',
+  ],
   theme: {
     fontFamily: {
       debussy: ['debussy', 'sans-serif'],
